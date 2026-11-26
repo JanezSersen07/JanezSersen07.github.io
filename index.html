@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Janez Sersen | Estudiante de Programación</title>
+  <meta name="description" content="Portfolio de Janez Sersen, estudiante de Programación en la UTN Haedo: tienda online, sistema de ventas en C#, base de datos Oracle y análisis de datos con Python.">
+  <link rel="canonical" href="https://janezsersen07.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Janez Sersen | Estudiante de Programación">
+  <meta property="og:description" content="Una tienda online, un sistema de ventas en C#, una base de datos Oracle y un dashboard de datos: proyectos hechos para un negocio real.">
+  <meta property="og:url" content="https://janezsersen07.github.io/">
+  <meta property="og:image" content="https://janezsersen07.github.io/img/vista-previa.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0f2a47">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f2b01e'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+  <style>
+    :root {
+      --fondo: #fbfcfe;
+      --tinta: #0f2a47;
+      --gris: #526179;
+      --linea: #0f2a47;
+      --suave: #e8f1fa;
+      --celeste: #74acdf;
+      --sol: #f2b01e;
+      --boton: #0f2a47;
+      --boton-texto: #ffffff;
+      --codigo-fondo: #0f2a47;
+      --codigo-texto: #e6eef8;
+      --fuente-titulo: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+      --fuente-texto: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fondo: #0b1626;
+        --tinta: #e8eef7;
+        --gris: #9fb0c6;
+        --linea: #3a5272;
+        --suave: #13243b;
+        --boton: #f2b01e;
+        --boton-texto: #0b1626;
+        --codigo-fondo: #060e1a;
+      }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 70px; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+    body { font-family: var(--fuente-texto); font-size: 1.05rem; line-height: 1.55; color: var(--tinta); background: var(--fondo); }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--sol); outline-offset: 3px; border-radius: 4px; }
+    .contenedor { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* ---------- Barra ---------- */
+    .barra { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--fondo) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid color-mix(in srgb, var(--linea) 25%, transparent); }
+    .barra .contenedor { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+    .marca { display: flex; align-items: center; gap: 10px; font-family: var(--fuente-titulo); font-weight: 700; font-size: 1.3rem; text-decoration: none; }
+    .sol { width: 14px; height: 14px; border-radius: 50%; background: var(--sol); display: inline-block; }
+    .barra nav { display: flex; gap: 18px; font-weight: 500; font-size: 0.95rem; }
+    .barra nav a { text-decoration: none; padding: 6px 2px; border-bottom: 2px solid transparent; }
+    .barra nav a:hover { border-bottom-color: var(--sol); }
+    .marca, .barra nav a { white-space: nowrap; }
+    @media (max-width: 480px) {
+      .barra .contenedor { gap: 12px; padding: 0 16px; }
+      .marca { font-size: 1rem; gap: 6px; }
+      .marca .sol { width: 11px; height: 11px; }
+      .barra nav { gap: 10px; font-size: 0.82rem; }
+    }
+
+    /* ---------- Presentación ---------- */
+    .hero { padding: 56px 0 44px; }
+    h1 { font-family: var(--fuente-titulo); font-weight: 700; font-size: clamp(3.6rem, 14vw, 8.5rem); line-height: 0.92; letter-spacing: -0.005em; }
+    .rol { margin-top: 16px; font-family: var(--fuente-titulo); font-weight: 600; font-size: clamp(1.3rem, 3.5vw, 1.9rem); color: var(--gris); }
+    .intro { margin-top: 18px; max-width: 54ch; font-size: 1.15rem; }
+    .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .boton { display: inline-block; font: inherit; font-weight: 600; font-size: 1rem; text-decoration: none; padding: 11px 20px; border-radius: 999px; border: 2px solid var(--tinta); }
+    .boton.lleno { background: var(--boton); border-color: var(--boton); color: var(--boton-texto); }
+    .boton:hover { box-shadow: 0 0 0 3px var(--sol); }
+
+    /* ---------- Proyectos ---------- */
+    h2 { font-family: var(--fuente-titulo); font-weight: 700; font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1; }
+    .sec { padding: 40px 0; }
+    .sec > .contenedor > .nota { margin: 8px 0 22px; color: var(--gris); }
+    .proyectos { border-top: 2px solid var(--linea); }
+    .proyecto { border-bottom: 2px solid var(--linea); }
+    .proyecto summary { list-style: none; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 18px 4px; cursor: pointer; }
+    .proyecto summary::-webkit-details-marker { display: none; }
+    .proyecto summary:hover { background: var(--suave); }
+    .proyecto h3 { font-family: var(--fuente-titulo); font-weight: 700; font-size: clamp(1.8rem, 5.2vw, 3.1rem); line-height: 1; }
+    .pila { grid-column: 1; color: var(--gris); font-size: 0.95rem; }
+    .mas { grid-column: 2; grid-row: 1 / span 2; width: 34px; height: 34px; border: 2px solid var(--tinta); border-radius: 50%; position: relative; transition: transform 0.2s ease, background 0.2s ease; }
+    .mas::before, .mas::after { content: ""; position: absolute; left: 50%; top: 50%; background: var(--tinta); transform: translate(-50%, -50%); }
+    .mas::before { width: 14px; height: 2px; }
+    .mas::after { width: 2px; height: 14px; transition: opacity 0.2s ease; }
+    .proyecto[open] .mas { background: var(--sol); border-color: var(--sol); }
+    .proyecto[open] .mas::before, .proyecto[open] .mas::after { background: #0f2a47; }
+    .proyecto[open] .mas::after { opacity: 0; }
+    .detalle { display: grid; gap: 22px; padding: 6px 4px 28px; }
+    @media (min-width: 860px) { .detalle { grid-template-columns: 1.3fr 1fr; gap: 36px; align-items: start; } }
+    .medio { background: var(--suave); border-radius: 14px; padding: 14px; display: grid; place-items: center; }
+    .medio img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--linea) 25%, transparent); }
+    .medio.movil img { max-width: 230px; }
+    pre { width: 100%; overflow-x: auto; background: var(--codigo-fondo); color: var(--codigo-texto); border-radius: 10px; padding: 16px; font: 0.85rem/1.55 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; tab-size: 2; }
+    pre .k { color: #7fb8ec; } pre .c { color: #8aa0b8; font-style: italic; } pre .t { color: #f2b01e; }
+    .texto p { margin-bottom: 12px; }
+    .texto ul { margin: 0 0 16px 20px; color: var(--gris); }
+    .texto li { margin-bottom: 4px; }
+    .enlaces { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* ---------- Sobre mí ---------- */
+    .columnas { display: grid; gap: 30px; margin-top: 18px; }
+    @media (min-width: 860px) { .columnas { grid-template-columns: 1.1fr 1fr; gap: 56px; } }
+    .columnas p { margin-bottom: 12px; max-width: 58ch; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 18px; }
+    dt { font-weight: 600; }
+    dd { color: var(--gris); }
+
+    .contacto { padding: 44px 0 56px; background: var(--suave); }
+    .contacto-lista { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    footer { padding: 22px 0 36px; color: var(--gris); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="barra">
+    <div class="contenedor">
+      <a class="marca" href="#inicio"><span class="sol" aria-hidden="true"></span>Janez Sersen</a>
+      <nav aria-label="Secciones">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="contenedor">
+        <h1>Janez Sersen</h1>
+        <p class="rol">Estudiante de Programación en la UTN Haedo</p>
+        <p class="intro">Hago programas y páginas que resuelven problemas reales. Mis primeros usuarios fueron los de mi propio negocio de mates: armé su tienda online, el sistema con el que llevo las ventas y la base de datos que las respalda.</p>
+        <div class="acciones">
+          <a class="boton lleno" href="#proyectos">Ver proyectos</a>
+          <a class="boton" href="https://github.com/JanezSersen07" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="boton" href="https://www.linkedin.com/in/janez-nehuen-sersen-curccio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="proyectos">
+      <div class="contenedor">
+        <h2>Proyectos</h2>
+        <p class="nota">Tocá un proyecto para abrirlo.</p>
+        <div class="proyectos">
+
+          <details class="proyecto" name="proyectos" open>
+            <summary>
+              <h3>Catálogo Mateverso</h3>
+              <span class="pila">JavaScript · HTML · CSS · GitHub Pages</span>
+              <span class="mas" aria-hidden="true"></span>
+            </summary>
+            <div class="detalle">
+              <div class="medio"><img src="img/catalogo.jpg" alt="Catálogo Mateverso: grilla de productos con buscador y filtros por categoría" width="1385" height="826" loading="lazy"></div>
+              <div class="texto">
+                <p>La tienda online de mi emprendimiento. Más de 180 productos con fotos y variantes, buscador, filtros, y un pedido que se arma en el carrito y se envía por WhatsApp.</p>
+                <ul>
+                  <li>Se mantiene editando un solo archivo de datos, sin servidor ni base de datos.</li>
+                  <li>Una página propia por producto, pensada para que Google la encuentre y para que se vea la foto al compartir el link.</li>
+                  <li>Se publica sola con GitHub Actions cada vez que cambio algo.</li>
+                </ul>
+                <div class="enlaces">
+                  <a class="boton lleno" href="https://janezsersen07.github.io/catalogo-mateverso/" target="_blank" rel="noopener noreferrer">Ver online</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/catalogo-mateverso" target="_blank" rel="noopener noreferrer">Código</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="proyecto" name="proyectos">
+            <summary>
+              <h3>Sistema de ventas</h3>
+              <span class="pila">C# · POO · xUnit · CSV</span>
+              <span class="mas" aria-hidden="true"></span>
+            </summary>
+            <div class="detalle">
+              <div class="medio"><img src="img/sistema-ventas.jpg" alt="Menú de consola del sistema de ventas con el resumen de ganancias" width="1000" height="727" loading="lazy"></div>
+              <div class="texto">
+                <p>Un programa de consola que uso para llevar las ventas de mi emprendimiento. Reemplazó a mi planilla.</p>
+                <ul>
+                  <li>Estados de cada pedido (pedido, pagado, entregado), ganancias y filtros.</li>
+                  <li>Catálogo de productos con costos y reporte de los más vendidos.</li>
+                  <li>Copias de seguridad automáticas con fecha y restauración desde el menú.</li>
+                  <li>59 pruebas automáticas con xUnit.</li>
+                </ul>
+                <div class="enlaces">
+                  <a class="boton lleno" href="https://github.com/JanezSersen07/sistema-pedidos-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="proyecto" name="proyectos">
+            <summary>
+              <h3>Base de datos</h3>
+              <span class="pila">Oracle SQL · PL/SQL</span>
+              <span class="mas" aria-hidden="true"></span>
+            </summary>
+            <div class="detalle">
+              <div class="medio">
+<pre><code><span class="c">-- Cada vez que cambia un precio o un costo,</span>
+<span class="c">-- se guarda el valor anterior.</span>
+<span class="k">CREATE OR REPLACE TRIGGER</span> trg_historial_precios
+<span class="k">AFTER UPDATE OF</span> precio, costo <span class="k">ON</span> productos
+<span class="k">FOR EACH ROW</span>
+<span class="k">WHEN</span> (<span class="t">OLD</span>.precio &lt;&gt; <span class="t">NEW</span>.precio <span class="k">OR</span> <span class="t">OLD</span>.costo &lt;&gt; <span class="t">NEW</span>.costo)
+<span class="k">BEGIN</span>
+  <span class="k">INSERT INTO</span> historial_precios
+    (id_producto, precio_anterior, precio_nuevo,
+     costo_anterior, costo_nuevo)
+  <span class="k">VALUES</span>
+    (:<span class="t">OLD</span>.id_producto, :<span class="t">OLD</span>.precio, :<span class="t">NEW</span>.precio,
+     :<span class="t">OLD</span>.costo, :<span class="t">NEW</span>.costo);
+<span class="k">END</span> trg_historial_precios;</code></pre>
+              </div>
+              <div class="texto">
+                <p>El modelo de datos de un emprendimiento de ventas: clientes, productos, ventas y detalle de cada venta.</p>
+                <ul>
+                  <li>Modelo relacional con claves, restricciones y una vista de ganancias.</li>
+                  <li>11 consultas con JOIN, GROUP BY, subconsultas y funciones de ventana.</li>
+                  <li>Triggers que descuentan y devuelven stock, y guardan el historial de precios.</li>
+                  <li>Un paquete de reportes con cursores y un procedimiento para cancelar ventas.</li>
+                </ul>
+                <div class="enlaces">
+                  <a class="boton lleno" href="https://github.com/JanezSersen07/base-de-datos-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="proyecto" name="proyectos">
+            <summary>
+              <h3>Argentina en la historia</h3>
+              <span class="pila">Python · pandas · JavaScript · Chart.js</span>
+              <span class="mas" aria-hidden="true"></span>
+            </summary>
+            <div class="detalle">
+              <div class="medio"><img src="img/dashboard.jpg" alt="Dashboard con todos los partidos de la selección argentina, uno por cuadradito, y gráficos por década" width="1400" height="875" loading="lazy"></div>
+              <div class="texto">
+                <p>Un análisis de más de 49.000 partidos de selecciones (1872–2026), que después convertí en un dashboard interactivo.</p>
+                <ul>
+                  <li>Cada partido de Argentina es un cuadradito: se filtra por década, rival, torneo y cancha.</li>
+                  <li>Resultados por década, goleadores y comparación con las demás selecciones.</li>
+                  <li>El notebook explica la limpieza de datos y las limitaciones del dataset.</li>
+                </ul>
+                <div class="enlaces">
+                  <a class="boton lleno" href="https://janezsersen07.github.io/analisis-seleccion-argentina/" target="_blank" rel="noopener noreferrer">Ver dashboard</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/analisis-seleccion-argentina" target="_blank" rel="noopener noreferrer">Código</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="proyecto" name="proyectos">
+            <summary>
+              <h3>Links de Mateverso</h3>
+              <span class="pila">HTML · CSS</span>
+              <span class="mas" aria-hidden="true"></span>
+            </summary>
+            <div class="detalle">
+              <div class="medio movil"><img src="img/links.jpg" alt="Página de links de Mateverso vista en el celular" width="600" height="1169" loading="lazy"></div>
+              <div class="texto">
+                <p>Mi primer proyecto: una página con los enlaces de mi emprendimiento (catálogo, WhatsApp y redes), pensada para abrirse desde el celular, que es donde llegan mis clientes.</p>
+                <ul>
+                  <li>Diseño adaptable a cualquier pantalla.</li>
+                  <li>Vista previa al compartirla en redes y mensajería.</li>
+                </ul>
+                <div class="enlaces">
+                  <a class="boton lleno" href="https://janezsersen07.github.io/links-mateverso/" target="_blank" rel="noopener noreferrer">Ver online</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/links-mateverso" target="_blank" rel="noopener noreferrer">Código</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="sobre-mi">
+      <div class="contenedor">
+        <h2>Sobre mí</h2>
+        <div class="columnas">
+          <div>
+            <p>Curso la Tecnicatura Universitaria en Programación en la UTN Regional Haedo desde 2025. Aprendo haciendo: cada materia la llevo a algo que uso, como la base de datos o el sistema de ventas de mi negocio.</p>
+            <p>Busco mi primera experiencia en desarrollo de software. Estoy disponible part-time o jornada completa desde las 14:00, presencial, remoto o híbrido.</p>
+          </div>
+          <dl>
+            <dt>Lenguajes</dt><dd>C#, Python, SQL, PL/SQL, JavaScript, C</dd>
+            <dt>Web</dt><dd>HTML, CSS, JavaScript, GitHub Pages</dd>
+            <dt>Datos</dt><dd>Oracle, pandas, matplotlib</dd>
+            <dt>Herramientas</dt><dd>Git y GitHub, Visual Studio, VS Code, xUnit</dd>
+            <dt>Idiomas</dt><dd>Español nativo, inglés intermedio</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto">
+      <div class="contenedor">
+        <h2>Contacto</h2>
+        <p class="nota" style="margin-top:8px;color:var(--gris)">Escribime y te respondo.</p>
+        <div class="contacto-lista">
+          <a class="boton lleno" href="mailto:janezsersen07@gmail.com">janezsersen07@gmail.com</a>
+          <a class="boton" href="https://www.linkedin.com/in/janez-nehuen-sersen-curccio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="boton" href="https://github.com/JanezSersen07" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contenedor">Hecho a mano con HTML y CSS. El código está en <a href="https://github.com/JanezSersen07/JanezSersen07.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+  </footer>
+</body>
+</html>
