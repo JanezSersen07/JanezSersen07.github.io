@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Janez Sersen | Estudiante de Programación</title>
-  <meta name="description" content="Portfolio de Janez Sersen, estudiante de Programación en la UTN Haedo: tienda online, sistema de ventas en C#, base de datos Oracle y análisis de datos con Python.">
+  <meta name="description" content="Portfolio de Janez Sersen, estudiante de Programación en la UTN Haedo: tienda online, sistema de ventas en C# con panel web, base de datos Oracle y análisis de datos con Python.">
   <link rel="canonical" href="https://janezsersen07.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
   <meta property="og:title" content="Janez Sersen | Estudiante de Programación">
-  <meta property="og:description" content="Una tienda online, un sistema de ventas en C#, una base de datos Oracle y un dashboard de datos: proyectos hechos para un negocio real.">
+  <meta property="og:description" content="Una tienda online, un sistema de ventas en C# con panel web, una base de datos Oracle y análisis de datos con Python: proyectos hechos para un negocio real.">
   <meta property="og:url" content="https://janezsersen07.github.io/">
   <meta property="og:image" content="https://janezsersen07.github.io/img/vista-previa.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -183,21 +183,43 @@
           <details class="proyecto" name="proyectos">
             <summary>
               <h3>Sistema de ventas</h3>
-              <span class="pila">C# · POO · xUnit · CSV</span>
+              <span class="pila">C# · SQLite · ASP.NET Core · xUnit</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
-              <div class="medio"><img src="img/sistema-ventas.jpg" alt="Menú de consola del sistema de ventas con el resumen de ganancias" width="1000" height="727" loading="lazy"></div>
+              <div class="medio"><img src="img/sistema-ventas.jpg" alt="Panel web del sistema de ventas con ganancia, facturado, gráfico mensual y pedidos pendientes (datos de ejemplo)" width="1280" height="939" loading="lazy"></div>
               <div class="texto">
-                <p>Un programa de consola que uso para llevar las ventas de mi emprendimiento. Reemplazó a mi planilla.</p>
+                <p>El programa con el que llevo las ventas de mi emprendimiento. Empezó en la consola, reemplazó a mi planilla y hoy tiene base de datos y un panel web.</p>
                 <ul>
-                  <li>Estados de cada pedido (pedido, pagado, entregado), ganancias y filtros.</li>
-                  <li>Catálogo de productos con costos y reporte de los más vendidos.</li>
-                  <li>Copias de seguridad automáticas con fecha y restauración desde el menú.</li>
-                  <li>59 pruebas automáticas con xUnit.</li>
+                  <li>Base de datos SQLite con migración automática desde mis planillas y copias de seguridad diarias.</li>
+                  <li>Panel web con una API en ASP.NET Core: cargar, editar y filtrar ventas, catálogo de productos, reportes y descargas para Excel.</li>
+                  <li>Estados de cada pedido, ganancias por mes y por producto, y lo que falta cobrar o entregar.</li>
+                  <li>Más de 170 pruebas automáticas con xUnit que corren solas en GitHub Actions.</li>
                 </ul>
                 <div class="enlaces">
                   <a class="boton lleno" href="https://github.com/JanezSersen07/sistema-pedidos-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="proyecto" name="proyectos">
+            <summary>
+              <h3>Análisis de ventas</h3>
+              <span class="pila">Python · pandas · matplotlib · SQLite</span>
+              <span class="mas" aria-hidden="true"></span>
+            </summary>
+            <div class="detalle">
+              <div class="medio"><img src="img/analisis-ventas.jpg" alt="Dashboard de ventas con cifras clave, conclusiones calculadas y gráfico por mes (datos de ejemplo)" width="1100" height="820" loading="lazy"></div>
+              <div class="texto">
+                <p>Un script que lee la base de datos de mi sistema de ventas y arma un dashboard con lo que dicen los datos de mi negocio.</p>
+                <ul>
+                  <li>Evolución por mes, productos que más ganancia dejan y cuáles se compran juntos.</li>
+                  <li>Las conclusiones del dashboard se calculan con código, no se escriben a mano.</li>
+                  <li>Abre la base en modo solo lectura y mis datos reales no se publican: la captura usa datos de ejemplo.</li>
+                </ul>
+                <div class="enlaces">
+                  <a class="boton lleno" href="https://github.com/JanezSersen07/analisis-ventas-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
                 </div>
               </div>
             </div>
