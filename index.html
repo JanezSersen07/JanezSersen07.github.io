@@ -69,8 +69,15 @@
       .barra .contenedor { gap: 12px; padding: 0 16px; }
       .marca { font-size: 1rem; gap: 6px; }
       .marca .sol { width: 11px; height: 11px; }
-      .barra nav { gap: 10px; font-size: 0.82rem; }
+      .barra nav { gap: 8px; font-size: 0.8rem; align-items: center; }
+      .barra .contenedor { gap: 6px; padding: 0 12px; }
+      .marca { font-size: 0.92rem; }
+      .idioma { padding: 2px 8px; font-size: 0.78rem; }
     }
+    @media (max-width: 380px) {
+      .marca .nombre { display: none; }
+    }
+    .barra nav { align-items: center; }
 
     /* ---------- Presentación ---------- */
     .hero { padding: 56px 0 44px; }
@@ -122,17 +129,21 @@
 
     .contacto { padding: 44px 0 56px; background: var(--suave); }
     .contacto-lista { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .idioma { font: inherit; font-weight: 600; font-size: 0.85rem; color: var(--tinta); background: transparent; border: 1.5px solid var(--tinta); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+    .idioma:hover { background: var(--sol); border-color: var(--sol); color: #0f2a47; }
+    .idioma:focus-visible { outline: 3px solid var(--celeste); outline-offset: 2px; }
     footer { padding: 22px 0 36px; color: var(--gris); font-size: 0.9rem; }
   </style>
 </head>
 <body>
   <header class="barra">
     <div class="contenedor">
-      <a class="marca" href="#inicio"><span class="sol" aria-hidden="true"></span>Janez Sersen</a>
+      <a class="marca" href="#inicio"><span class="sol" aria-hidden="true"></span><span class="nombre">Janez Sersen</span></a>
       <nav aria-label="Secciones">
-        <a href="#proyectos">Proyectos</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#contacto">Contacto</a>
+        <a href="#proyectos" data-en="Projects">Proyectos</a>
+        <a href="#sobre-mi" data-en="About me">Sobre mí</a>
+        <a href="#contacto" data-en="Contact">Contacto</a>
+        <button class="idioma" id="idioma" type="button" aria-label="Switch to English" lang="en">EN</button>
       </nav>
     </div>
   </header>
@@ -141,10 +152,10 @@
     <section class="hero" id="inicio">
       <div class="contenedor">
         <h1>Janez Sersen</h1>
-        <p class="rol">Estudiante de Programación en la UTN Haedo</p>
-        <p class="intro">Hago programas y páginas que resuelven problemas reales. Mis primeros usuarios fueron los de mi propio negocio de mates: armé su tienda online, el sistema con el que llevo las ventas y la base de datos que las respalda.</p>
+        <p class="rol" data-en="Programming student at UTN Haedo, Argentina">Estudiante de Programación en la UTN Haedo</p>
+        <p class="intro" data-en="I build programs and web pages that solve real problems. My first users came from my own business selling mates, the traditional Argentine drinking gourds: I built its online store, the system I use to track sales, and the database behind them.">Hago programas y páginas que resuelven problemas reales. Mis primeros usuarios fueron los de mi propio negocio de mates: armé su tienda online, el sistema con el que llevo las ventas y la base de datos que las respalda.</p>
         <div class="acciones">
-          <a class="boton lleno" href="#proyectos">Ver proyectos</a>
+          <a class="boton lleno" href="#proyectos" data-en="View projects">Ver proyectos</a>
           <a class="boton" href="https://github.com/JanezSersen07" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a class="boton" href="https://www.linkedin.com/in/janez-nehuen-sersen-curccio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
@@ -153,28 +164,28 @@
 
     <section class="sec" id="proyectos">
       <div class="contenedor">
-        <h2>Proyectos</h2>
-        <p class="nota">Tocá un proyecto para abrirlo.</p>
+        <h2 data-en="Projects">Proyectos</h2>
+        <p class="nota" data-en="Tap a project to open it.">Tocá un proyecto para abrirlo.</p>
         <div class="proyectos">
 
           <details class="proyecto" name="proyectos" open>
             <summary>
-              <h3>Catálogo Mateverso</h3>
+              <h3 data-en="Mateverso Catalog">Catálogo Mateverso</h3>
               <span class="pila">JavaScript · HTML · CSS · GitHub Pages</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
-              <div class="medio"><img src="img/catalogo.jpg" alt="Catálogo Mateverso: grilla de productos con buscador y filtros por categoría" width="1385" height="826" loading="lazy"></div>
+              <div class="medio"><img src="img/catalogo.jpg" alt="Catálogo Mateverso: grilla de productos con buscador y filtros por categoría" data-en-alt="Mateverso catalog: product grid with search and category filters" width="1385" height="826" loading="lazy"></div>
               <div class="texto">
-                <p>La tienda online de mi emprendimiento. Más de 180 productos con fotos y variantes, buscador, filtros, y un pedido que se arma en el carrito y se envía por WhatsApp.</p>
+                <p data-en="The online store of my business. 180+ products with photos and variants, search, filters, and an order that is built in the cart and sent over WhatsApp.">La tienda online de mi emprendimiento. Más de 180 productos con fotos y variantes, buscador, filtros, y un pedido que se arma en el carrito y se envía por WhatsApp.</p>
                 <ul>
-                  <li>Se mantiene editando un solo archivo de datos, sin servidor ni base de datos.</li>
-                  <li>Una página propia por producto, pensada para que Google la encuentre y para que se vea la foto al compartir el link.</li>
-                  <li>Se publica sola con GitHub Actions cada vez que cambio algo.</li>
+                  <li data-en="Maintained from a local admin page (or by editing a single data file), with no server or database.">Se mantiene desde un administrador local (o editando un solo archivo de datos), sin servidor ni base de datos.</li>
+                  <li data-en="A dedicated page for each product, built so Google can find it and so the photo shows up when the link is shared.">Una página propia por producto, pensada para que Google la encuentre y para que se vea la foto al compartir el link.</li>
+                  <li data-en="Publishes itself with GitHub Actions every time I change something.">Se publica sola con GitHub Actions cada vez que cambio algo.</li>
                 </ul>
                 <div class="enlaces">
-                  <a class="boton lleno" href="https://janezsersen07.github.io/catalogo-mateverso/" target="_blank" rel="noopener noreferrer">Ver online</a>
-                  <a class="boton" href="https://github.com/JanezSersen07/catalogo-mateverso" target="_blank" rel="noopener noreferrer">Código</a>
+                  <a class="boton lleno" href="https://janezsersen07.github.io/catalogo-mateverso/" target="_blank" rel="noopener noreferrer" data-en="View live">Ver online</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/catalogo-mateverso" target="_blank" rel="noopener noreferrer" data-en="Code">Código</a>
                 </div>
               </div>
             </div>
@@ -182,24 +193,24 @@
 
           <details class="proyecto" name="proyectos">
             <summary>
-              <h3>Sistema de ventas</h3>
+              <h3 data-en="Sales system">Sistema de ventas</h3>
               <span class="pila">C# · SQLite · ASP.NET Core · xUnit</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
-              <div class="medio"><img src="img/sistema-ventas.jpg" alt="Panel web del sistema de ventas con ganancia, facturado, gráfico mensual y pedidos pendientes (datos de ejemplo)" width="1280" height="939" loading="lazy"></div>
+              <div class="medio"><img src="img/sistema-ventas.jpg" alt="Panel web del sistema de ventas con ganancia, facturado, gráfico mensual y pedidos pendientes (datos de ejemplo)" data-en-alt="Web panel of the sales system showing profit, revenue, a monthly chart and pending orders (sample data)" width="1280" height="939" loading="lazy"></div>
               <div class="texto">
-                <p>El programa con el que llevo las ventas de mi emprendimiento. Empezó en la consola, reemplazó a mi planilla y hoy tiene base de datos y un panel web.</p>
+                <p data-en="The program I use to track my business&#x27;s sales. It started in the console, replaced my spreadsheet, and now has a database and a web panel.">El programa con el que llevo las ventas de mi emprendimiento. Empezó en la consola, reemplazó a mi planilla y hoy tiene base de datos y un panel web.</p>
                 <ul>
-                  <li>Base de datos SQLite con migración automática desde mis planillas y copias de seguridad diarias.</li>
-                  <li>Panel web con una API en ASP.NET Core: cargar, editar y filtrar ventas, catálogo de productos, reportes y descargas para Excel.</li>
-                  <li>Estados de cada pedido, ganancias por mes y por producto, y lo que falta cobrar o entregar.</li>
-                  <li>Más de 170 pruebas automáticas con xUnit que corren solas en GitHub Actions.</li>
-                  <li>Descargable para Windows desde GitHub Releases: descomprimir y abrir, con datos de ejemplo y sin instalar nada.</li>
+                  <li data-en="SQLite database with automatic migration from my spreadsheets and daily backups.">Base de datos SQLite con migración automática desde mis planillas y copias de seguridad diarias.</li>
+                  <li data-en="Web panel with an ASP.NET Core API: add, edit and filter sales, product catalog, reports and Excel downloads.">Panel web con una API en ASP.NET Core: cargar, editar y filtrar ventas, catálogo de productos, reportes y descargas para Excel.</li>
+                  <li data-en="Status of each order, profit by month and by product, and what is still to be collected or delivered.">Estados de cada pedido, ganancias por mes y por producto, y lo que falta cobrar o entregar.</li>
+                  <li data-en="170+ automated tests with xUnit that run on their own in GitHub Actions.">Más de 170 pruebas automáticas con xUnit que corren solas en GitHub Actions.</li>
+                  <li data-en="Downloadable for Windows from GitHub Releases: unzip and open, with sample data and nothing to install.">Descargable para Windows desde GitHub Releases: descomprimir y abrir, con datos de ejemplo y sin instalar nada.</li>
                 </ul>
                 <div class="enlaces">
-                  <a class="boton lleno" href="https://github.com/JanezSersen07/sistema-pedidos-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
-                  <a class="boton" href="https://github.com/JanezSersen07/sistema-pedidos-mateverso/releases/latest" target="_blank" rel="noopener noreferrer">Probar la demo (Windows)</a>
+                  <a class="boton lleno" href="https://github.com/JanezSersen07/sistema-pedidos-mateverso" target="_blank" rel="noopener noreferrer" data-en="View code">Ver código</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/sistema-pedidos-mateverso/releases/latest" target="_blank" rel="noopener noreferrer" data-en="Try the demo (Windows)">Probar la demo (Windows)</a>
                 </div>
               </div>
             </div>
@@ -207,21 +218,21 @@
 
           <details class="proyecto" name="proyectos">
             <summary>
-              <h3>Análisis de ventas</h3>
+              <h3 data-en="Sales analysis">Análisis de ventas</h3>
               <span class="pila">Python · pandas · matplotlib · SQLite</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
-              <div class="medio"><img src="img/analisis-ventas.jpg" alt="Dashboard de ventas con cifras clave, conclusiones calculadas y gráfico por mes (datos de ejemplo)" width="1100" height="820" loading="lazy"></div>
+              <div class="medio"><img src="img/analisis-ventas.jpg" alt="Dashboard de ventas con cifras clave, conclusiones calculadas y gráfico por mes (datos de ejemplo)" data-en-alt="Sales dashboard with key figures, computed conclusions and a monthly chart (sample data)" width="1100" height="820" loading="lazy"></div>
               <div class="texto">
-                <p>Un script que lee la base de datos de mi sistema de ventas y arma un dashboard con lo que dicen los datos de mi negocio.</p>
+                <p data-en="A script that reads my sales system&#x27;s database and builds a dashboard with what the data says about my business.">Un script que lee la base de datos de mi sistema de ventas y arma un dashboard con lo que dicen los datos de mi negocio.</p>
                 <ul>
-                  <li>Evolución por mes, productos que más ganancia dejan y cuáles se compran juntos.</li>
-                  <li>Las conclusiones del dashboard se calculan con código, no se escriben a mano.</li>
-                  <li>Abre la base en modo solo lectura y mis datos reales no se publican: la captura usa datos de ejemplo.</li>
+                  <li data-en="Monthly trends, the products that earn the most profit, and which ones are bought together.">Evolución por mes, productos que más ganancia dejan y cuáles se compran juntos.</li>
+                  <li data-en="The dashboard&#x27;s conclusions are computed by code, not written by hand.">Las conclusiones del dashboard se calculan con código, no se escriben a mano.</li>
+                  <li data-en="Opens the database read-only, and my real data is not published: the screenshot uses sample data.">Abre la base en modo solo lectura y mis datos reales no se publican: la captura usa datos de ejemplo.</li>
                 </ul>
                 <div class="enlaces">
-                  <a class="boton lleno" href="https://github.com/JanezSersen07/analisis-ventas-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
+                  <a class="boton lleno" href="https://github.com/JanezSersen07/analisis-ventas-mateverso" target="_blank" rel="noopener noreferrer" data-en="View code">Ver código</a>
                 </div>
               </div>
             </div>
@@ -229,14 +240,14 @@
 
           <details class="proyecto" name="proyectos">
             <summary>
-              <h3>Base de datos</h3>
+              <h3 data-en="Database">Base de datos</h3>
               <span class="pila">Oracle SQL · PL/SQL</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
               <div class="medio">
-<pre><code><span class="c">-- Cada vez que cambia un precio o un costo,</span>
-<span class="c">-- se guarda el valor anterior.</span>
+<pre><code><span class="c" data-en="-- Every time a price or cost changes,">-- Cada vez que cambia un precio o un costo,</span>
+<span class="c" data-en="-- the previous value is saved.">-- se guarda el valor anterior.</span>
 <span class="k">CREATE OR REPLACE TRIGGER</span> trg_historial_precios
 <span class="k">AFTER UPDATE OF</span> precio, costo <span class="k">ON</span> productos
 <span class="k">FOR EACH ROW</span>
@@ -251,15 +262,15 @@
 <span class="k">END</span> trg_historial_precios;</code></pre>
               </div>
               <div class="texto">
-                <p>El modelo de datos de un emprendimiento de ventas: clientes, productos, ventas y detalle de cada venta.</p>
+                <p data-en="The data model of a small sales business: customers, products, sales and the detail of each sale.">El modelo de datos de un emprendimiento de ventas: clientes, productos, ventas y detalle de cada venta.</p>
                 <ul>
-                  <li>Modelo relacional con claves, restricciones y una vista de ganancias.</li>
-                  <li>11 consultas con JOIN, GROUP BY, subconsultas y funciones de ventana.</li>
-                  <li>Triggers que descuentan y devuelven stock, y guardan el historial de precios.</li>
-                  <li>Un paquete de reportes con cursores y un procedimiento para cancelar ventas.</li>
+                  <li data-en="Relational model with keys, constraints and a profit view.">Modelo relacional con claves, restricciones y una vista de ganancias.</li>
+                  <li data-en="11 queries using JOIN, GROUP BY, subqueries and window functions.">11 consultas con JOIN, GROUP BY, subconsultas y funciones de ventana.</li>
+                  <li data-en="Triggers that deduct and return stock, and keep the price history.">Triggers que descuentan y devuelven stock, y guardan el historial de precios.</li>
+                  <li data-en="A reports package with cursors and a procedure to cancel sales.">Un paquete de reportes con cursores y un procedimiento para cancelar ventas.</li>
                 </ul>
                 <div class="enlaces">
-                  <a class="boton lleno" href="https://github.com/JanezSersen07/base-de-datos-mateverso" target="_blank" rel="noopener noreferrer">Ver código</a>
+                  <a class="boton lleno" href="https://github.com/JanezSersen07/base-de-datos-mateverso" target="_blank" rel="noopener noreferrer" data-en="View code">Ver código</a>
                 </div>
               </div>
             </div>
@@ -267,22 +278,22 @@
 
           <details class="proyecto" name="proyectos">
             <summary>
-              <h3>Argentina en la historia</h3>
+              <h3 data-en="Argentina Through History">Argentina en la historia</h3>
               <span class="pila">Python · pandas · JavaScript · Chart.js</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
-              <div class="medio"><img src="img/dashboard.jpg" alt="Dashboard con todos los partidos de la selección argentina, uno por cuadradito, y gráficos por década" width="1400" height="875" loading="lazy"></div>
+              <div class="medio"><img src="img/dashboard.jpg" alt="Dashboard con todos los partidos de la selección argentina, uno por cuadradito, y gráficos por década" data-en-alt="Dashboard with every Argentina national-team match as a small square, plus charts by decade" width="1400" height="875" loading="lazy"></div>
               <div class="texto">
-                <p>Un análisis de más de 49.000 partidos de selecciones (1872–2026), que después convertí en un dashboard interactivo.</p>
+                <p data-en="An analysis of 49,000+ national-team matches (1872–2026), which I then turned into an interactive dashboard.">Un análisis de más de 49.000 partidos de selecciones (1872–2026), que después convertí en un dashboard interactivo.</p>
                 <ul>
-                  <li>Cada partido de Argentina es un cuadradito: se filtra por década, rival, torneo y cancha.</li>
-                  <li>Resultados por década, goleadores y comparación con las demás selecciones.</li>
-                  <li>El notebook explica la limpieza de datos y las limitaciones del dataset.</li>
+                  <li data-en="Every Argentina match is a small square: filter by decade, opponent, tournament and venue.">Cada partido de Argentina es un cuadradito: se filtra por década, rival, torneo y cancha.</li>
+                  <li data-en="Results by decade, top scorers and a comparison with other national teams.">Resultados por década, goleadores y comparación con las demás selecciones.</li>
+                  <li data-en="The notebook explains the data cleaning and the dataset&#x27;s limitations.">El notebook explica la limpieza de datos y las limitaciones del dataset.</li>
                 </ul>
                 <div class="enlaces">
-                  <a class="boton lleno" href="https://janezsersen07.github.io/analisis-seleccion-argentina/" target="_blank" rel="noopener noreferrer">Ver dashboard</a>
-                  <a class="boton" href="https://github.com/JanezSersen07/analisis-seleccion-argentina" target="_blank" rel="noopener noreferrer">Código</a>
+                  <a class="boton lleno" href="https://janezsersen07.github.io/analisis-seleccion-argentina/" target="_blank" rel="noopener noreferrer" data-en="View dashboard">Ver dashboard</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/analisis-seleccion-argentina" target="_blank" rel="noopener noreferrer" data-en="Code">Código</a>
                 </div>
               </div>
             </div>
@@ -290,21 +301,21 @@
 
           <details class="proyecto" name="proyectos">
             <summary>
-              <h3>Links de Mateverso</h3>
+              <h3 data-en="Mateverso Links">Links de Mateverso</h3>
               <span class="pila">HTML · CSS</span>
               <span class="mas" aria-hidden="true"></span>
             </summary>
             <div class="detalle">
-              <div class="medio movil"><img src="img/links.jpg" alt="Página de links de Mateverso vista en el celular" width="600" height="1169" loading="lazy"></div>
+              <div class="medio movil"><img src="img/links.jpg" alt="Página de links de Mateverso vista en el celular" data-en-alt="Mateverso links page on a phone" width="600" height="1169" loading="lazy"></div>
               <div class="texto">
-                <p>Mi primer proyecto: una página con los enlaces de mi emprendimiento (catálogo, WhatsApp y redes), pensada para abrirse desde el celular, que es donde llegan mis clientes.</p>
+                <p data-en="My first project: a page with my business&#x27;s links (catalog, WhatsApp and social media), designed to open on a phone, which is where my customers come from.">Mi primer proyecto: una página con los enlaces de mi emprendimiento (catálogo, WhatsApp y redes), pensada para abrirse desde el celular, que es donde llegan mis clientes.</p>
                 <ul>
-                  <li>Diseño adaptable a cualquier pantalla.</li>
-                  <li>Vista previa al compartirla en redes y mensajería.</li>
+                  <li data-en="Layout that adapts to any screen.">Diseño adaptable a cualquier pantalla.</li>
+                  <li data-en="Preview card when shared on social media and messaging apps.">Vista previa al compartirla en redes y mensajería.</li>
                 </ul>
                 <div class="enlaces">
-                  <a class="boton lleno" href="https://janezsersen07.github.io/links-mateverso/" target="_blank" rel="noopener noreferrer">Ver online</a>
-                  <a class="boton" href="https://github.com/JanezSersen07/links-mateverso" target="_blank" rel="noopener noreferrer">Código</a>
+                  <a class="boton lleno" href="https://janezsersen07.github.io/links-mateverso/" target="_blank" rel="noopener noreferrer" data-en="View live">Ver online</a>
+                  <a class="boton" href="https://github.com/JanezSersen07/links-mateverso" target="_blank" rel="noopener noreferrer" data-en="Code">Código</a>
                 </div>
               </div>
             </div>
@@ -316,18 +327,18 @@
 
     <section class="sec" id="sobre-mi">
       <div class="contenedor">
-        <h2>Sobre mí</h2>
+        <h2 data-en="About me">Sobre mí</h2>
         <div class="columnas">
           <div>
-            <p>Curso la Tecnicatura Universitaria en Programación en la UTN Regional Haedo desde 2025. Aprendo haciendo: cada materia la llevo a algo que uso, como la base de datos o el sistema de ventas de mi negocio.</p>
-            <p>Busco mi primera experiencia en desarrollo de software. Estoy disponible part-time o jornada completa desde las 14:00, presencial, remoto o híbrido.</p>
+            <p data-en="I have been studying the Tecnicatura Universitaria en Programación (a university programming degree) at UTN Regional Haedo since 2025. I learn by building: I take each course and turn it into something I use, like the database or my business&#x27;s sales system.">Curso la Tecnicatura Universitaria en Programación en la UTN Regional Haedo desde 2025. Aprendo haciendo: cada materia la llevo a algo que uso, como la base de datos o el sistema de ventas de mi negocio.</p>
+            <p data-en="I am looking for my first experience in software development. I am available part-time or full-time from 2:00 PM (Argentina, UTC-3), on-site, remote or hybrid.">Busco mi primera experiencia en desarrollo de software. Estoy disponible part-time o jornada completa desde las 14:00, presencial, remoto o híbrido.</p>
           </div>
           <dl>
-            <dt>Lenguajes</dt><dd>C#, Python, SQL, PL/SQL, JavaScript, C</dd>
+            <dt data-en="Programming languages">Lenguajes</dt><dd>C#, Python, SQL, PL/SQL, JavaScript, C</dd>
             <dt>Web</dt><dd>HTML, CSS, JavaScript, GitHub Pages</dd>
-            <dt>Datos</dt><dd>Oracle, pandas, matplotlib</dd>
-            <dt>Herramientas</dt><dd>Git y GitHub, Visual Studio, VS Code, xUnit</dd>
-            <dt>Idiomas</dt><dd>Español nativo, inglés intermedio</dd>
+            <dt data-en="Data">Datos</dt><dd>Oracle, pandas, matplotlib</dd>
+            <dt data-en="Tools">Herramientas</dt><dd>Git y GitHub, Visual Studio, VS Code, xUnit</dd>
+            <dt data-en="Spoken languages">Idiomas</dt><dd data-en="Spanish (native), English (intermediate)">Español nativo, inglés intermedio</dd>
           </dl>
         </div>
       </div>
@@ -335,8 +346,8 @@
 
     <section class="contacto" id="contacto">
       <div class="contenedor">
-        <h2>Contacto</h2>
-        <p class="nota" style="margin-top:8px;color:var(--gris)">Escribime y te respondo.</p>
+        <h2 data-en="Contact">Contacto</h2>
+        <p class="nota" style="margin-top:8px;color:var(--gris)" data-en="Send me a message and I&#x27;ll get back to you.">Escribime y te respondo.</p>
         <div class="contacto-lista">
           <a class="boton lleno" href="mailto:janezsersen07@gmail.com">janezsersen07@gmail.com</a>
           <a class="boton" href="https://www.linkedin.com/in/janez-nehuen-sersen-curccio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -347,7 +358,64 @@
   </main>
 
   <footer>
-    <div class="contenedor">Hecho a mano con HTML y CSS. El código está en <a href="https://github.com/JanezSersen07/JanezSersen07.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
+    <div class="contenedor" data-en="Handmade with HTML, CSS and a little JavaScript. The code is on &lt;a href=&quot;https://github.com/JanezSersen07/JanezSersen07.github.io&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;GitHub&lt;/a&gt;.">Hecho a mano con HTML, CSS y un poco de JavaScript. El código está en <a href="https://github.com/JanezSersen07/JanezSersen07.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>.</div>
   </footer>
+  <script>
+    // Idioma: español (por defecto en el HTML) o inglés. Cada texto traducible lleva su versión en data-en.
+    (function () {
+      var boton = document.getElementById("idioma");
+      var meta = {
+        es: {
+          titulo: document.title,
+          desc: document.querySelector('meta[name="description"]').content,
+          og: document.querySelector('meta[property="og:description"]').content
+        },
+        en: {
+          titulo: "Janez Sersen | Programming Student",
+          desc: "Portfolio of Janez Sersen, a programming student at UTN Haedo (Argentina): an online store, a C# sales system with a web panel, an Oracle database and data analysis with Python.",
+          og: "An online store, a C# sales system with a web panel, an Oracle database and data analysis with Python: projects built for a real business."
+        }
+      };
+
+      function guardado() {
+        try { return localStorage.getItem("idioma"); } catch (e) { return null; }
+      }
+      function recordar(idioma) {
+        try { localStorage.setItem("idioma", idioma); } catch (e) { /* sin almacenamiento: no pasa nada */ }
+      }
+
+      function aplicar(idioma) {
+        var ingles = idioma === "en";
+        document.documentElement.lang = ingles ? "en" : "es";
+        document.querySelectorAll("[data-en]").forEach(function (el) {
+          if (el.dataset.es === undefined) el.dataset.es = el.innerHTML;
+          el.innerHTML = ingles ? el.dataset.en : el.dataset.es;
+        });
+        document.querySelectorAll("[data-en-alt]").forEach(function (img) {
+          if (img.dataset.esAlt === undefined) img.dataset.esAlt = img.alt;
+          img.alt = ingles ? img.dataset.enAlt : img.dataset.esAlt;
+        });
+        var textos = ingles ? meta.en : meta.es;
+        document.title = textos.titulo;
+        document.querySelector('meta[name="description"]').content = textos.desc;
+        document.querySelector('meta[property="og:description"]').content = textos.og;
+        document.querySelector('meta[property="og:title"]').content = textos.titulo;
+        boton.textContent = ingles ? "ES" : "EN";
+        boton.lang = ingles ? "es" : "en";
+        boton.setAttribute("aria-label", ingles ? "Cambiar a español" : "Switch to English");
+      }
+
+      var pedido = new URLSearchParams(location.search).get("lang");
+      var inicial = pedido === "en" || pedido === "es" ? pedido
+        : (guardado() || ((navigator.language || "es").toLowerCase().indexOf("en") === 0 ? "en" : "es"));
+      if (inicial === "en") aplicar("en");
+
+      boton.addEventListener("click", function () {
+        var nuevo = document.documentElement.lang === "en" ? "es" : "en";
+        aplicar(nuevo);
+        recordar(nuevo);
+      });
+    })();
+  </script>
 </body>
 </html>
